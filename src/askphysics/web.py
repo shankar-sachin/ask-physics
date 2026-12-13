@@ -60,7 +60,8 @@ def answer_payload(answer: Answer, equations: Mapping[str, Equation]) -> dict[st
                 "origin": known.origin,
             }
         )
-    return {"answer": answer.model_dump(mode="json"), "display": display}
+    # Match the CLI's JSON output. JSON.parse rejects bare Infinity and NaN.
+    return {"answer": json.loads(answer.model_dump_json()), "display": display}
 
 
 def ask(question: str) -> str:
