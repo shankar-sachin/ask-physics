@@ -35,8 +35,8 @@ def pretty_symbol(symbol: str) -> str:
 
 
 def pretty_number(value: float, sig: int = 6) -> str:
-    """Plain digits for everyday magnitudes, ``4.374 × 10⁵`` style otherwise."""
-    if value == 0 or 1e-3 <= abs(value) < 1e6:
+    """Use ``4.374 × 10⁵`` notation only for large or small finite, nonzero values."""
+    if not math.isfinite(value) or value == 0 or 1e-3 <= abs(value) < 1e6:
         return f"{value:.{sig}g}"
     exponent = math.floor(math.log10(abs(value)))
     mantissa = value / 10**exponent

@@ -229,6 +229,8 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The CLI and website can now display `inf`, `-inf` and `nan` without crashing. The website
+  uses `null` for these values in the raw answer, just like the CLI's JSON output (#117).
 - A refusal no longer suggests a question the classifier would refuse too, or the question
   itself. The suggestion is checked with one extra classify call on the refusal path, and
   dropped when it fails (issue #92: two questions each redirected to the other).
