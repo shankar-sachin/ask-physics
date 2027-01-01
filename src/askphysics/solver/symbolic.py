@@ -145,6 +145,26 @@ def check_dimensional_consistency(equation: Equation) -> bool:
     return bool(lhs_q.dimensionality == rhs_q.dimensionality)
 
 
+def _to_unit(value: Quantity, unit: str) -> Quantity:
+    """Convert to ``unit``, forgiving exponents that are off only by float rounding.
+
+    A cube root leaves units such as ``m^(5/3) * Pa^(1/3) / N^(1/3)``. That is a length, but
+    some Pint versions add the thirds up to 1.0000000000000002 and refuse to convert it.
+
+    Raises:
+        pint.errors.DimensionalityError: the dimensions really do differ.
+    """
+    try:
+        return value.to(unit)
+    except pint.errors.DimensionalityError:
+        base = value.to_base_units()
+        target = quantity(1.0, unit).to_base_units()
+        leftover = (base.units / target.units).dimensionality
+        if any(abs(power) > 1e-9 for power in leftover.values()):
+            raise
+        return quantity(base.magnitude / target.magnitude, unit)
+
+
 @dataclass(frozen=True)
 class SolveOutcome:
     """Result of ``solve_for``: the chosen root as a quantity, plus how it was chosen."""
@@ -208,13 +228,14 @@ def solve_for(equation: Equation, unknown: str, knowns: Mapping[str, Quantity]) 
     chosen, chosen_expr = candidates[0]
     target_unit = equation.variable(unknown).unit
     try:
-        chosen = chosen.to(target_unit)
+        chosen = _to_unit(chosen, target_unit)
     except pint.errors.DimensionalityError as exc:
         raise UnitMismatchError(
             f"{unknown} came out in {chosen.units}, expected {target_unit}"
         ) from exc
 
     notes = [
-        f"Discarded root {q.to(target_unit).magnitude:.6g} {target_unit}" for q, _ in candidates[1:]
+        f"Discarded root {_to_unit(q, target_unit).magnitude:.6g} {target_unit}"
+        for q, _ in candidates[1:]
     ]
     return SolveOutcome(value=chosen, symbolic_solution=str(chosen_expr), notes=notes)

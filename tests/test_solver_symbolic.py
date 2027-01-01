@@ -130,6 +130,22 @@ def test_division_by_zero_is_a_solver_error(store: DataStore) -> None:
         )
 
 
+def test_cube_root_units_survive_rounding(store: DataStore) -> None:
+    """The units come out as m^(5/3) * Pa^(1/3) / N^(1/3), which Pint 0.25 won't call a length."""
+    out = solve_for(
+        store.equations["simple_beam_center_deflection"],
+        "L",
+        {
+            "yc": quantity(2, "m"),
+            "F": quantity(3, "N"),
+            "Y": quantity(1.5, "Pa"),
+            "Ia": quantity(1.2, "m^4"),
+        },
+    )
+    assert out.value.units == quantity(1, "m").units
+    assert out.value.magnitude == pytest.approx((48 * 1.5 * 1.2 * 2 / 3) ** (1 / 3))
+
+
 def test_every_equation_solves_back(store: DataStore) -> None:
     """Noether can solve each database equation for a non-constant variable.
 
