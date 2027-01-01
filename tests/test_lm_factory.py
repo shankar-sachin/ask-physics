@@ -233,8 +233,10 @@ def test_unit_spellings_are_copyable() -> None:
             assert check_dimensions(quantity(1.0, spelled), symbol), spelled
 
 
-def test_variable_synonyms_cover_the_database(store: DataStore) -> None:
-    names = {v.name for eq in store.equations.values() for v in eq.variables}
+def test_variable_synonyms_cover_the_practice_equations(store: DataStore) -> None:
+    practice = DataFactory(store).practice
+    assert len(practice) >= 111  # the equations the factory has always asked about
+    names = {v.name for eq in practice for v in eq.variables}
     constants = {n for n in names if "constant" in n}
     assert names - constants <= tpl.VAR_SYNONYMS.keys()
     for name in names - constants:

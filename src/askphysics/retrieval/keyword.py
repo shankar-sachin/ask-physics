@@ -3,9 +3,15 @@
 Scoring is deliberately simple. Each query token earns the weight of the
 best field it matches in an equation (tags 3, name 2, domain 2, variable
 names and descriptions 1). The sum is normalized by the best possible score
-for the query, so scores land in [0, 1]. A classifier domain hint adds a
-small boost and breaks ties in favor of hinted domains. Remaining ties break
-by id, so ordering is deterministic.
+for the query. Small bonuses then sort out equations that match the same
+words: one for how much of the equation's own name the query covers, so
+"momentum" finds "Momentum" before "Relativistic momentum", and one for the
+entry's reviewed confidence, so the well-used basic form comes before a
+specialized one. A stated length ("100 m") also counts as the word "distance".
+These only order the hits: the score reported with each hit
+stays the plain match, because an answer's confidence is computed from it. A
+classifier domain hint adds a small boost and breaks ties in favor of hinted
+domains. Remaining ties break by id, so ordering is deterministic.
 """
 
 from __future__ import annotations
@@ -20,13 +26,17 @@ from askphysics.models import (
     ScoredExample,
     WorkedExample,
 )
-from askphysics.retrieval.aliases import alias_words
+from askphysics.retrieval.aliases import alias_words, states_length
 
 TAG_WEIGHT = 3.0
 NAME_WEIGHT = 2.0
 DOMAIN_WEIGHT = 2.0
 VARIABLE_WEIGHT = 1.0
 DOMAIN_BOOST = 0.1
+NAME_COVERAGE_BOOST = 0.1
+# Added per unit of confidence_in_entry above the floor: 0.12 for an entry at 0.98.
+CONFIDENCE_BOOST = 1.5
+CONFIDENCE_FLOOR = 0.9
 
 STOPWORDS = frozenset(
     """
@@ -84,6 +94,7 @@ class KeywordRetriever:
             ]
             for eq in self._equations
         }
+        self._eq_names = {eq.id: tokenize(eq.name) for eq in self._equations}
         self._ex_fields = {
             ex.id: [(TAG_WEIGHT, _tokens(ex.tags)), (VARIABLE_WEIGHT, tokenize(ex.problem_text))]
             for ex in self._examples
@@ -97,21 +108,32 @@ class KeywordRetriever:
         total = sum(max((w for w, toks in fields if tok in toks), default=0.0) for tok in query)
         return total / (best * len(query))
 
+    def _bonus(self, query: set[str], eq: Equation) -> float:
+        """Tie-sorting bonus of an equation that already matched the query."""
+        name = self._eq_names[eq.id]
+        covered = len(name & query) / len(name) if name else 0.0
+        reviewed = max(0.0, eq.confidence_in_entry - CONFIDENCE_FLOOR)
+        return NAME_COVERAGE_BOOST * covered + CONFIDENCE_BOOST * reviewed
+
     def search(
         self, query: str, k: int, *, domains: Sequence[str] | None = None
     ) -> RetrievalResult:
         q = tokenize(f"{query} {' '.join(alias_words(query))}")
         boosted = set(domains or ())
+        # A stated length counts as the word "distance" for the order only.
+        ordering = q | {"distance"} if states_length(query) else q
 
-        eq_hits: list[ScoredEquation] = []
+        ranked: list[tuple[float, ScoredEquation]] = []
         for eq in self._equations:
             score = self._score(q, self._eq_fields[eq.id])
             if score <= 0:
                 continue
-            if eq.domain in boosted:
-                score += DOMAIN_BOOST
-            eq_hits.append(ScoredEquation(equation=eq, score=min(score, 1.0)))
-        eq_hits.sort(key=lambda h: (-h.score, h.equation.domain not in boosted, h.equation.id))
+            hint = DOMAIN_BOOST if eq.domain in boosted else 0.0
+            hit = ScoredEquation(equation=eq, score=min(score + hint, 1.0))
+            rank = self._score(ordering, self._eq_fields[eq.id]) + hint + self._bonus(ordering, eq)
+            ranked.append((round(rank, 9), hit))
+        ranked.sort(key=lambda r: (-r[0], r[1].equation.domain not in boosted, r[1].equation.id))
+        eq_hits = [hit for _, hit in ranked[:k]]
 
         ex_hits = [
             ScoredExample(example=ex, score=min(s, 1.0))
@@ -120,4 +142,4 @@ class KeywordRetriever:
         ]
         ex_hits.sort(key=lambda h: (-h.score, h.example.id))
 
-        return RetrievalResult(query=query, equations=eq_hits[:k], examples=ex_hits[:k])
+        return RetrievalResult(query=query, equations=eq_hits, examples=ex_hits[:k])

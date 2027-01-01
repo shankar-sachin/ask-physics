@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from askphysics.data.loader import DataStore
 from askphysics.normalize import normalize_question
 from askphysics.retrieval.aliases import alias_words
 from askphysics.retrieval.base import Retriever
@@ -37,12 +38,27 @@ def test_top_hit_per_domain(retriever: KeywordRetriever, query: str, expected: s
     assert retriever.search(query, k=3).equations[0].equation.id == expected
 
 
-def test_scores_bounded_sorted_and_limited(retriever: KeywordRetriever) -> None:
+def test_scores_bounded_and_limited(retriever: KeywordRetriever) -> None:
     result = retriever.search("speed velocity acceleration time distance mass energy", k=4)
     scores = [h.score for h in result.equations]
-    assert len(scores) <= 4
+    assert len(scores) == 4
     assert all(0.0 <= s <= 1.0 for s in scores)
-    assert scores == sorted(scores, reverse=True)
+
+
+def test_the_basic_form_comes_before_a_specialized_one(retriever: KeywordRetriever) -> None:
+    # Both match every word of the query, so the plain scores tie.
+    hits = retriever.search("kinetic energy", k=3).equations
+    assert hits[0].equation.id == "kinetic_energy"
+    assert hits[0].score == hits[1].score
+
+
+def test_every_equation_is_found_by_its_name(store: DataStore, retriever: KeywordRetriever) -> None:
+    missed = [
+        eq.id
+        for eq in store.equations.values()
+        if eq.id not in {h.equation.id for h in retriever.search(eq.name, k=5).equations}
+    ]
+    assert missed == []
 
 
 def test_nonsense_returns_nothing(retriever: KeywordRetriever) -> None:

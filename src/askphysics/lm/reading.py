@@ -442,7 +442,7 @@ def transition_locks(text: str, variables: Sequence[Variable]) -> dict[str, tupl
 
 # What the question says that makes a starting value 0 an assumption the reader can see.
 _REST_CUE = re.compile(
-    r"\b(?:(?:from|at) rest|dropped|drops|released?|lets? go|stationary|motionless|"
+    r"\b(?:(?:from|at) rest|dropped|drops|tumbles? off|released?|lets? go|stationary|motionless|"
     r"(?:sitting|standing|sits|stands) still|parked|(?:from )?a standstill|standing start|"
     r"starts? (?:a |the )?race|falls?|falling|fell|free[- ]fall)\b",
     re.IGNORECASE,

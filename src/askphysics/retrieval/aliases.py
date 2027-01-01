@@ -54,7 +54,16 @@ UNIT_ALIASES: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
     (re.compile(_NUMBER_UNIT + r"(min|s)\b"), ("time",)),
 )
 
+# A plain length may be a distance, a displacement, a height, or a wavelength, so it is no
+# alias. It only helps the retriever order equations that match equally well.
+_LENGTH = re.compile(_NUMBER_UNIT + r"k?m\b(?![/^])")
+
 _WORD = re.compile(r"[a-z]+")
+
+
+def states_length(text: str) -> bool:
+    """Whether the question gives a length in meters or kilometers ("100 m")."""
+    return _LENGTH.search(text) is not None
 
 
 def alias_words(text: str) -> list[str]:
