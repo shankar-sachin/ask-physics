@@ -21,6 +21,7 @@ from __future__ import annotations
 import math
 import re
 from collections.abc import Iterable, Sequence
+from functools import lru_cache
 
 from askphysics.errors import AskPhysicsError
 from askphysics.lm.formats import (
@@ -337,8 +338,13 @@ def mentions(text: str, phrases: Iterable[str]) -> bool:
     return any(re.search(rf"(?<![a-z]){re.escape(p.lower())}(?![a-z])", lowered) for p in phrases)
 
 
+@lru_cache(maxsize=1024)
+def _dimensions(unit: str) -> str:
+    return str(quantity(1, unit).dimensionality)
+
+
 def _signature(eq: Equation) -> frozenset[tuple[str, str]]:
-    return frozenset((v.symbol, str(quantity(1, v.unit).dimensionality)) for v in eq.variables)
+    return frozenset((v.symbol, _dimensions(v.unit)) for v in eq.variables)
 
 
 def twins(eq: Equation, equations: Iterable[Equation]) -> list[Equation]:

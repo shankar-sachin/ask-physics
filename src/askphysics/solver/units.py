@@ -112,6 +112,12 @@ def check_dimensions(q: Quantity, expected_unit: str) -> bool:
     return bool(q.dimensionality == ureg.Quantity(1, _parse_unit(expected_unit)).dimensionality)
 
 
+@lru_cache(maxsize=4096)
+def same_dimensions(unit: str, other: str) -> bool:
+    """Whether two units measure the same kind of thing. Cached: the database has few units."""
+    return check_dimensions(quantity(1.0, unit), other)
+
+
 def unit_string(units: Any) -> str:
     """Pint's spelling of ``units``, without a bare leading 1.
 
