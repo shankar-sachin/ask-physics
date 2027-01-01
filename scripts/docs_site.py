@@ -309,8 +309,7 @@ def render_page(name: str, body_md: str, all_sections: list[Section], title: str
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(page_title)}</title>
-  <meta name="theme-color" content="#edf2dd" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14211c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#edf2dd">
   <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

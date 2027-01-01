@@ -1,6 +1,6 @@
 /* Ask Physics. The look is an engineering pad: pale green paper, navy ink, one orange ball.
-   In dark mode it is a blackboard. Colour marks things that mean something (the falling ball,
-   a link, an answer's status); nothing is decorated with it. */
+   It is always light, whatever the system setting. Colour marks things that mean something
+   (the falling ball, a link, an answer's status); nothing is decorated with it. */
 :root {
   --paper: #edf2dd;
   --sheet: #f8faee;
@@ -17,24 +17,7 @@
   --math: "STIX Two Text", "Times New Roman", serif;
   --body: "Libre Franklin", "Franklin Gothic Book", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #14211c;
-    --sheet: #1a2a24;
-    --rule: #3b5146;
-    --grid: rgba(190, 220, 195, 0.06);
-    --ink: #eff1e4;
-    --soft: #a9b9ad;
-    --link: #a3c8ff;
-    --ball: #ff8a3d;
-    --ok: #93d6a2;
-    --warn: #f0c674;
-    --bad: #ffa194;
-    --on-ink: #14211c;
-    color-scheme: dark;
-  }
+  color-scheme: only light;
 }
 
 * { box-sizing: border-box; }
