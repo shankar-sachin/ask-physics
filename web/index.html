@@ -4,120 +4,147 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ask Physics</title>
-  <meta name="description" content="Ask a physics question and get an answer you can check: the equations, every input and assumption, units verified, and an honest confidence score. Runs in your browser.">
-  <meta name="theme-color" content="#07080f">
+  <meta name="description" content="Ask a physics question and get the answer with its working: the equation and its source, every input, every assumption, and units checked by a math engine.">
+  <meta name="theme-color" content="#edf2dd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14211c" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Ask Physics">
-  <meta property="og:description" content="Physics answers you can check. Our own language models read the question; real math answers it.">
-  <meta property="og:image" content="https://askphysics.vercel.app/images/banner.png">
+  <meta property="og:description" content="Physics answers you can check. Small language models read the question. A math engine does the math.">
+  <meta property="og:image" content="https://askphysics.vercel.app/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="nav">
-    <a class="brand" href="#top" aria-label="Ask Physics home">
+    <a class="brand" href="/" aria-label="Ask Physics home">
       <img src="images/logo.svg" alt="" width="34" height="34">
-      <span>Ask <b>Physics</b></span>
+      <span>Ask Physics</span>
     </a>
-    <nav>
-      <a href="#ask">Try it</a>
+    <nav aria-label="Site">
       <a href="#how">How it works</a>
-      <a href="#models">Models</a>
+      <a href="/docs/Equations/">Equations</a>
       <a href="/docs/">Docs</a>
-      <a href="#install" class="install-btn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="label">Install</span></a>
-      <a href="https://github.com/shankar-sachin/ask-physics" class="gh" aria-label="Ask Physics on GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+      <a href="/installers">Install</a>
+      <a href="https://github.com/shankar-sachin/ask-physics">GitHub</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <img class="hero-logo" src="images/logo.svg" alt="Ask Physics logo" width="140" height="140">
-      <h1>Physics answers<br><span class="grad">you can check.</span></h1>
-      <p class="lede">
-        Ask anything from a textbook problem to <em>"how many rubber ducks would it take to stop a
-        freight train?"</em> Our own small language models read the question; Noether does every bit of the math. You get the equations, every input and assumption,
-        units checked end to end, and an honest confidence score.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="#ask">Ask a question</a>
-        <a class="btn" href="#install">Install the CLI</a>
-      </div>
-      <p class="fine">No account, no API key. It runs in your browser.</p>
-    </section>
-
-    <section id="demo" class="demo" aria-label="Demo video">
-      <video class="demo-video" src="images/demo.mp4" poster="images/demo-poster.jpg"
-        autoplay muted loop playsinline controls preload="metadata" width="1920" height="1080"
-        aria-label="Ask Physics demo: a question goes through the six stages and comes back as a checked answer"></video>
-    </section>
-
     <section id="ask" class="ask">
-      <h2>Ask a question</h2>
-      <form id="ask-form" autocomplete="off">
-        <label for="question" class="sr-only">Your physics question</label>
-        <input id="question" name="question" type="text" maxlength="500"
-               placeholder="A ball is dropped from 20 m. How fast does it land?">
-        <button id="ask-button" type="submit" class="btn primary">Ask</button>
-      </form>
-      <div class="examples" id="examples">
-        <span>Try:</span>
-        <button type="button">A ball is dropped from 45 m. How fast does it hit the ground?</button>
-        <button type="button">How much does the color blue weigh?</button>
-        <button type="button">How many rubber ducks would it take to stop a freight train?</button>
+      <div>
+        <h1>Physics answers you can check.</h1>
+        <p class="lede">
+          Small language models read your question. They are not allowed to do the math: a real math
+          engine does that, and hands back the equation, the inputs, the assumptions and the units.
+        </p>
+        <form id="ask-form" autocomplete="off">
+          <label for="question" class="sr-only">Your physics question</label>
+          <input id="question" name="question" type="text" maxlength="500"
+                 placeholder="A ball is dropped from 20 m. How fast does it land?">
+          <button id="ask-button" type="submit" class="btn primary">Ask</button>
+        </form>
+        <div class="examples" id="examples">
+          <button type="button">A piano falls 12 m. How fast does it land?</button>
+          <button type="button">How much does the color blue weigh?</button>
+        </div>
+        <p class="engine" id="engine" aria-live="polite"><span id="engine-text">This page only knows how fast dropped things land, on Earth. The Fermi models take on the rest when they ship with v0.4. Asking loads Python into your browser, about 15 MB, once.</span></p>
+        <div id="result" aria-live="polite"></div>
       </div>
-      <p class="engine" id="engine" aria-live="polite">
-        <span class="dot"></span><span id="engine-text">Physics engine loads when you're ready (about 15 MB, cached after).</span>
-      </p>
-      <div id="result" aria-live="polite"></div>
-      <aside class="preview">
-        <b>Preview.</b> The Fermi models need PyTorch, which can't run in a browser, so this page
-        plans with a stand-in that only knows dropped-object questions. Everything else gets an
-        honest "can't answer yet" that names the stage that stopped. For the real models, install
-        the CLI below. Every equation it uses has a page in the <a href="/docs/Equations/">docs</a>.
-      </aside>
+      <figure class="drop" id="drop">
+        <svg viewBox="0 0 400 620" role="img" aria-label="A ball falling, drawn to scale, with its position at equal time intervals"></svg>
+        <figcaption><span id="drop-caption"></span><button type="button" id="drop-again">Drop it again</button></figcaption>
+      </figure>
     </section>
 
-    <section id="how" class="how">
-      <h2>How it works</h2>
-      <p class="sub">Six stages. The language models never do arithmetic: every number comes from Noether (SymPy + Pint).</p>
-      <ol class="stages">
-        <li><b>Classify</b><span>Standard, Fermi estimate, or not physics at all.</span></li>
-        <li><b>Retrieve</b><span>Find candidate equations in a reviewed database.</span></li>
-        <li><b>Plan</b><span>Pick equations by id and copy the values. No free-form math.</span></li>
-        <li><b>Compute</b><span>Noether, our math engine, solves with SymPy and carries units through every step with Pint.</span></li>
-        <li><b>Sanity check</b><span>Dimensions and orders of magnitude, before you see it.</span></li>
-        <li><b>Explain</b><span>Plain words, every assumption listed, confidence scored.</span></li>
-      </ol>
+    <section id="refusals">
+      <h2>It is allowed to say no</h2>
+      <p class="sub">Some questions have no answer. Others have one it can't reach yet. Either way you get told, instead of getting a number that looks right.</p>
+      <dl class="ends">
+        <div>
+          <dt>How much does the color blue weigh?</dt>
+          <dd><b class="no">Can't be answered.</b> A color is a property of light, not an object with mass. It offers this instead: how much momentum does a beam of blue light carry, for example from a 1&nbsp;W laser?</dd>
+        </div>
+        <div>
+          <dt>How many rubber ducks would it take to stop a freight train?</dt>
+          <dd><b class="wait">Not yet.</b> It knows this is an estimate and stops at the planning stage, and says so. Proper estimates, with a range instead of one suspicious number, are planned for v0.7.</dd>
+        </div>
+      </dl>
     </section>
 
-    <section id="models" class="models">
-      <h2>Meet the Fermi models</h2>
-      <p class="sub">Trained from scratch in this project. No external APIs, ever.</p>
-      <div class="grid">
-        <figure><img src="images/fermi-luna-1.jpg" alt="fermi-luna-1: a crescent Moon" loading="lazy"><figcaption><b>fermi-luna-1</b> · ~0.14M<br>runs the tests</figcaption></figure>
-        <figure><img src="images/fermi-tellus-1.jpg" alt="fermi-tellus-1: the Earth with physics equations" loading="lazy"><figcaption><b>fermi-tellus-1</b> · ~3.2M<br>reads every question</figcaption></figure>
-        <figure><img src="images/fermi-solem-1.jpg" alt="fermi-solem-1: the Sun with physics equations" loading="lazy"><figcaption><b>fermi-solem-1</b> · ~29.9M<br>plans and explains</figcaption></figure>
-        <figure><img src="images/fermi-celeste-1.jpg" alt="fermi-celeste-1: a black hole quasar" loading="lazy"><figcaption><b>fermi-celeste-1</b> · ~119.6M<br>the last resort</figcaption></figure>
-      </div>
+    <section id="how">
+      <h2>One question, six stages</h2>
+      <p class="sub">What happens to &ldquo;A ball is dropped from 45&nbsp;m. How fast does it hit the ground?&rdquo; The models can only pick equations that were found and copy numbers that were given. Noether, the math engine, is SymPy for algebra and Pint for units.</p>
+      <table class="trace">
+        <thead><tr><th>Stage</th><th>Done by</th><th>What comes out</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Classify</th><td class="who">fermi-tellus-1</td><td>A standard question, not an estimate and not nonsense.</td></tr>
+          <tr><th scope="row">Retrieve</th><td class="who">Equation database</td><td>The closest equations on file. Best match: <a href="/docs/kin_v_squared/">velocity and displacement at constant acceleration</a>.</td></tr>
+          <tr><th scope="row">Plan</th><td class="who">fermi-solem-1</td><td>Use that equation, with a starting speed of 0, standard gravity, and the 45&nbsp;m you gave. No arithmetic.</td></tr>
+          <tr><th scope="row">Compute</th><td class="who">Noether</td><td>Two roots, 29.7086 and &minus;29.7086&nbsp;m/s. The negative one is discarded, and the answer says so.</td></tr>
+          <tr><th scope="row">Sanity check</th><td class="who">Noether</td><td>The units come out as a speed, and the size is believable for one.</td></tr>
+          <tr><th scope="row">Explain</th><td class="who">fermi-solem-1</td><td>Three assumptions in plain words. Confidence 0.85, from a <a href="/docs/Reading-an-Answer/#confidence">published formula</a> and not from the model's opinion of itself.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="equations">
+      <h2>111 equations, every one with a source</h2>
+      <p class="sub">If an equation isn't in the database, it can't be used in an answer. A few from each shelf:</p>
+      <dl class="domains">
+        <div><dt><span>Electromagnetism</span><span>27</span></dt><dd><a href="/docs/ohms_law/"><i>V</i> = <i>IR</i></a><a href="/docs/coulomb_law/"><i>F</i> = <i>kq</i><sub>1</sub><i>q</i><sub>2</sub>/<i>r</i><sup>2</sup></a><a href="/docs/solenoid_field/"><i>B</i> = <i>μ</i><sub>0</sub><i>nI</i></a></dd></div>
+        <div><dt><span>Thermodynamics</span><span>13</span></dt><dd><a href="/docs/ideal_gas_law/"><i>PV</i> = <i>nRT</i></a><a href="/docs/stefan_boltzmann/"><i>P</i> = <i>σAT</i><sup>4</sup></a><a href="/docs/first_law/">Δ<i>U</i> = <i>Q</i> − <i>W</i></a></dd></div>
+        <div><dt><span>Kinematics</span><span>10</span></dt><dd><a href="/docs/kin_v_squared/"><i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>ad</i></a><a href="/docs/centripetal_acceleration/"><i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i></a></dd></div>
+        <div><dt><span>Energy</span><span>10</span></dt><dd><a href="/docs/gravitational_pe/"><i>U</i> = <i>mgh</i></a><a href="/docs/spring_potential_energy/"><i>U</i> = ½<i>kx</i><sup>2</sup></a><a href="/docs/power_force_velocity/"><i>P</i> = <i>Fv</i></a></dd></div>
+        <div><dt><span>Waves</span><span>10</span></dt><dd><a href="/docs/wave_speed/"><i>v</i> = <i>fλ</i></a><a href="/docs/pendulum_period/"><i>T</i> = 2<i>π</i>√(<i>L</i>/<i>g</i>)</a></dd></div>
+        <div><dt><span>Dynamics</span><span>9</span></dt><dd><a href="/docs/newton_second_law/"><i>F</i> = <i>ma</i></a><a href="/docs/torque/"><i>τ</i> = <i>rF</i></a><a href="/docs/kinetic_friction/"><i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>N</i></a></dd></div>
+        <div><dt><span>Modern physics</span><span>9</span></dt><dd><a href="/docs/mass_energy/"><i>E</i> = <i>mc</i><sup>2</sup></a><a href="/docs/photon_energy/"><i>E</i> = <i>hf</i></a><a href="/docs/de_broglie/"><i>λ</i> = <i>h</i>/<i>p</i></a></dd></div>
+        <div><dt><span>Momentum</span><span>6</span></dt><dd><a href="/docs/momentum/"><i>p</i> = <i>mv</i></a><a href="/docs/impulse/"><i>J</i> = <i>Ft</i></a><a href="/docs/angular_momentum/"><i>L</i> = <i>Iω</i></a></dd></div>
+        <div><dt><span>Gravitation</span><span>6</span></dt><dd><a href="/docs/newton_gravitation/"><i>F</i> = <i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup></a><a href="/docs/surface_gravity/"><i>g</i> = <i>GM</i>/<i>r</i><sup>2</sup></a></dd></div>
+        <div><dt><span>Fluids</span><span>6</span></dt><dd><a href="/docs/density/"><i>ρ</i> = <i>m</i>/<i>V</i></a><a href="/docs/buoyant_force/"><i>F</i><sub>b</sub> = <i>ρVg</i></a><a href="/docs/volume_flow_rate/"><i>Q</i> = <i>Av</i></a></dd></div>
+        <div><dt><span>Optics</span><span>5</span></dt><dd><a href="/docs/thin_lens/">1/<i>f</i> = 1/<i>d</i><sub>o</sub> + 1/<i>d</i><sub>i</sub></a><a href="/docs/refractive_index/"><i>n</i> = <i>c</i>/<i>v</i></a></dd></div>
+      </dl>
+      <p><a href="/docs/Equations/">All 111 equations</a></p>
+    </section>
+
+    <section id="models">
+      <h2>The Fermi models, to scale</h2>
+      <p class="sub">Four transformers trained from scratch in this repository. Each disc's area is its parameter count. The weights will ship with v0.4.</p>
+      <ul class="scale">
+        <li><span class="disc" style="--d:10px;--z:1.38;--x:-6%"><img src="images/fermi-luna-1.jpg" alt="" loading="lazy"></span><b>fermi-luna-1</b><span class="meta">0.14 million. Runs the test suite and never leaves the building.</span></li>
+        <li><span class="disc" style="--d:49px;--z:1.6;--x:2%;--y:-14%"><img src="images/fermi-tellus-1.jpg" alt="" loading="lazy"></span><b>fermi-tellus-1</b><span class="meta">3.2 million. Reads every question first.</span></li>
+        <li><span class="disc" style="--d:150px;--z:1.87"><img src="images/fermi-solem-1.jpg" alt="The Sun" loading="lazy"></span><b>fermi-solem-1</b><span class="meta">29.9 million. Plans the solution and explains it.</span></li>
+        <li><span class="disc" style="--d:300px;--z:1.3;--y:2%"><img src="images/fermi-celeste-1.jpg" alt="A black hole with a glowing disc" loading="lazy"></span><b>fermi-celeste-1</b><span class="meta">119.6 million. Called only when solem is stuck.</span></li>
+      </ul>
     </section>
 
     <section id="install" class="install">
-      <h2>Install the CLI</h2>
-      <div class="cmd"><span>macOS / Linux</span><code>curl -fsSL https://askphysics.vercel.app/install.sh | bash</code><button type="button" class="copy">Copy</button></div>
-      <div class="cmd"><span>Windows</span><code>irm https://askphysics.vercel.app/install.ps1 | iex</code><button type="button" class="copy">Copy</button></div>
-      <div class="cmd"><span>Homebrew</span><code>brew install shankar-sachin/tap/askphysics</code><button type="button" class="copy">Copy</button></div>
-      <p class="sub">More ways to install, with a Windows installer, WinGet and the raw scripts, are on the <a href="/installers">install page</a>. Developers: <a href="/more-installers">pinning, source installs and every release</a>.</p>
-      <p class="sub">Then: <code>askphysics ask "How fast does a ball dropped from 20 m hit the ground?"</code></p>
+      <h2>Run it on your own machine</h2>
+      <p class="sub">Free, MIT licensed, no account, no API key. Your questions stay on your computer.</p>
+      <div class="cmds">
+        <div class="cmd"><span>macOS, Linux</span><code>curl -fsSL https://askphysics.vercel.app/install.sh | bash</code><button type="button" class="copy">Copy</button></div>
+        <div class="cmd"><span>Windows</span><code>irm https://askphysics.vercel.app/install.ps1 | iex</code><button type="button" class="copy">Copy</button></div>
+        <div class="cmd"><span>Homebrew</span><code>brew install shankar-sachin/tap/askphysics</code><button type="button" class="copy">Copy</button></div>
+        <div class="cmd"><span>Then ask</span><code>askphysics ask "How fast does a ball dropped from 20 m hit the ground?"</code><button type="button" class="copy">Copy</button></div>
+      </div>
+      <p><a href="/installers">Every way to install it</a>, or <a href="/more-installers">pin a version and build from source</a>.</p>
+    </section>
+
+    <section id="demo">
+      <h2>Two minutes of it working</h2>
+      <video class="demo-video" src="images/demo.mp4" poster="images/demo-poster.jpg"
+        controls playsinline preload="none" width="1920" height="1080"
+        aria-label="Ask Physics demo: a question goes through the six stages and comes back as a checked answer"></video>
     </section>
   </main>
 
   <footer>
     <p>
-      <a href="https://github.com/shankar-sachin/ask-physics">GitHub</a> · MIT license ·
-      <a href="https://github.com/shankar-sachin/ask-physics/blob/main/THIRD_PARTY_LICENSES.md">Third-party licenses</a> ·
-      <a href="/docs/">Docs</a> · <a href="/installers">Install</a> · <span id="version">v0.3</span>
+      <a href="https://github.com/shankar-sachin/ask-physics">Source on GitHub</a>, MIT license.
+      <a href="https://github.com/shankar-sachin/ask-physics/blob/main/THIRD_PARTY_LICENSES.md">Third-party licenses</a>.
+      Version <span id="version">0.3.0</span>.
     </p>
     <p class="credits">
       Earth imagery: NASA Blue Marble and NOAA ETOPO1 (public domain). Moon map:

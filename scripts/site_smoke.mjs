@@ -192,7 +192,13 @@ try {
     process.exit(process.exitCode ?? 0);
   }
 
-  let card = await ask("A ball is dropped from 45 m. How fast does it hit the ground?");
+  // Before anyone asks, the page shows a real answer and the drop it describes.
+  check((await page.textContent("#result .big")).includes("29.7086"), "the sample answer shows on load");
+  check((await page.textContent("#drop-caption")).startsWith("45 m"), "the ball drops from the sample's 45 m");
+
+  let card = await ask("A ball is dropped from 80 m. How fast does it hit the ground?");
+  check((await page.textContent("#drop-caption")).startsWith("80 m"), "asking redraws the drop from the new height");
+  card = await ask("A ball is dropped from 45 m. How fast does it hit the ground?");
   check(await card.evaluate((n) => n.classList.contains("answered")), "falling-ball question is ANSWERED");
   const big = await card.$eval(".big", (n) => n.textContent);
   check(big.includes("29.7086") && big.includes("m/s"), `result shows 29.7086 m/s (got "${big}")`);
@@ -246,7 +252,7 @@ try {
   const navLinks = await small.$$eval(".nav nav a", (links) =>
     links.filter((a) => a.offsetParent !== null).map((a) => a.textContent.trim()),
   );
-  check(navLinks.length === 6 && navLinks.includes("Docs"), `on a phone, the nav shows every link (${navLinks})`);
+  check(navLinks.length === 5 && navLinks.includes("Docs"), `on a phone, the nav shows every link (${navLinks})`);
   await small.click(".nav nav a[href='/docs/']");
   await small.waitForURL(/\/docs\/$/);
   check(await fits(), "on a phone, the docs home doesn't scroll sideways");

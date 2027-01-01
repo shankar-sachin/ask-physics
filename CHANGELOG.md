@@ -6,6 +6,17 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The website is redesigned: every page (home, docs, install pages, 404) now looks like an
+  engineering pad, and like a blackboard in dark mode. The question box is the first thing on the
+  home page, with a real answer already worked out below it and the ball falling beside it, to scale
+  and in real time, from whatever height was asked. The home page also shows what a refusal looks
+  like, one question traced through the six stages, equations from every domain, and the Fermi models
+  drawn to scale by parameter count. The demo video no longer autoplays, and Python loads only when
+  someone goes to ask. The copy now says what isn't out yet: the model weights and the Windows installer
+  come with v0.4.
+
 ### Added
 
 - Two install pages on the website: `/installers` (every way to install, each with a copy button:

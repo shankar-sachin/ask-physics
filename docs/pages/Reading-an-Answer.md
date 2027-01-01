@@ -8,6 +8,8 @@ Every answer comes with what you need to check it yourself.
 | **PARTIAL** | A stage couldn't finish, so no number is shown. The card says which stage stopped and why, instead of guessing. |
 | **REFUSED** | Not a physics question ("how much does the color blue weigh?"). You get the reason and, when there is one, a physics question you could ask instead. |
 
+The website uses the same three endings in plain words: "Answered", "No answer yet", and "Can't be answered".
+
 ## The parts of an answer
 
 - **The value and unit.** Computed by [Noether](Noether), never by a language model.
