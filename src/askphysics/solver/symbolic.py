@@ -89,7 +89,7 @@ def free_symbol_names(sympy_expr: str) -> set[str]:
     return {str(s) for s in parse_equation(sympy_expr).free_symbols}
 
 
-@lru_cache(maxsize=1024)
+@lru_cache(maxsize=8192)
 def _compile(expr: sp.Expr) -> tuple[tuple[str, ...], Callable[..., Any]]:
     symbols = sorted(expr.free_symbols, key=str)
     fn = sp.lambdify(symbols, expr, modules=[_PINT_MODULE, "math"])
@@ -101,10 +101,26 @@ def _evaluate(expr: sp.Expr, values: Mapping[str, Quantity]) -> Any:
     return fn(*(values[n] for n in names))
 
 
-@lru_cache(maxsize=1024)
+@lru_cache(maxsize=8192)
 def _solutions(sympy_expr: str, unknown: str) -> tuple[sp.Expr, ...]:
     """Symbolic roots of an equation for one unknown, cached: equations are immutable data."""
-    return tuple(sp.solve(parse_equation(sympy_expr), sp.Symbol(unknown)))
+    try:
+        return tuple(sp.solve(parse_equation(sympy_expr), sp.Symbol(unknown)))
+    except NotImplementedError:  # SymPy has no method for this shape of equation
+        return ()
+
+
+def _is_sign_flip(eq: sp.Eq, values: Mapping[str, Quantity]) -> bool:
+    """True when the two sides come out equal and opposite.
+
+    SymPy squares both sides to clear a root, which adds answers that solve ``-lhs = rhs``
+    instead. Only the exact flip counts, so a side that is zero up to rounding is kept.
+    """
+    try:
+        lhs, rhs = _evaluate(eq.lhs, values), _evaluate(eq.rhs, values)
+        return bool(abs(lhs + rhs) < 1e-6 * (abs(lhs) + abs(rhs)))
+    except (ArithmeticError, TypeError, ValueError):
+        return False  # a probe that cannot be evaluated proves nothing
 
 
 def check_dimensional_consistency(equation: Equation) -> bool:
@@ -147,7 +163,8 @@ def solve_for(equation: Equation, unknown: str, knowns: Mapping[str, Quantity]) 
     declared unit.
 
     Raises:
-        SolverError: missing knowns, no closed-form solution, or no real root.
+        SolverError: missing knowns, no closed-form solution (including the unknowns an
+            equation lists in ``no_closed_form``), or no real root.
         UnitMismatchError: the result's dimensions don't match the declared unit.
     """
     eq = parse_equation(equation.sympy_expr)
@@ -157,23 +174,33 @@ def solve_for(equation: Equation, unknown: str, knowns: Mapping[str, Quantity]) 
     missing = names - {unknown} - set(knowns)
     if missing:
         raise SolverError(f"missing known values for {sorted(missing)} in {equation.id}")
+    if unknown in equation.no_closed_form:
+        raise SolverError(f"no closed-form solution for {unknown!r} in {equation.id}")
 
     solutions = _solutions(equation.sympy_expr, unknown)
     if not solutions:
         raise SolverError(f"no closed-form solution for {unknown!r} in {equation.id}")
 
     candidates: list[tuple[Quantity, sp.Expr]] = []
+    failed: Exception | None = None
     for sol in solutions:
         try:
             val = _evaluate(sol, knowns)
         except pint.errors.DimensionalityError as exc:
             raise UnitMismatchError(f"inconsistent units solving {equation.id}: {exc}") from exc
         except (ZeroDivisionError, OverflowError, ValueError) as exc:
-            raise SolverError(f"cannot evaluate {unknown!r} in {equation.id}: {exc}") from exc
+            failed = exc  # another root may still be fine
+            continue
+        except TypeError:  # a complex number met a function that only takes real ones
+            continue
+        if isinstance(val, complex):
+            continue
         q = val if isinstance(val, pint.Quantity) else quantity(float(val), "dimensionless")
-        if isinstance(q.magnitude, complex):
+        if isinstance(q.magnitude, complex) or _is_sign_flip(eq, {**knowns, unknown: q}):
             continue
         candidates.append((q, sol))
+    if not candidates and failed is not None:
+        raise SolverError(f"cannot evaluate {unknown!r} in {equation.id}: {failed}") from failed
     if not candidates:
         raise SolverError(f"no real solution for {unknown!r} in {equation.id}")
 
