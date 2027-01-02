@@ -5,14 +5,19 @@ the torch modules out. This rebuilds that tarball and answers a question from it
 alone, with torch blocked, so a new import breaks here instead of in the browser.
 """
 
+import json
 import re
 import shutil
 import subprocess
 import sys
 import tarfile
+from collections import Counter
 from pathlib import Path
 
 import pytest
+
+from askphysics import web
+from askphysics.data.loader import load_all
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -91,3 +96,23 @@ def test_the_scripts_and_docs_use_the_short_installer_urls() -> None:
     old = re.compile(r"askphysics\.vercel\.app/installers/install\.")
     for name in ("install.sh", "install.ps1", "README.md", "web/index.html"):
         assert not old.search((ROOT / name).read_text(encoding="utf-8")), name
+
+
+def test_the_sample_answer_is_what_the_engine_says() -> None:
+    # The home page opens on this answer, so it has to stay a real one.
+    source = (ROOT / "web" / "sample.js").read_text(encoding="utf-8")
+    sample = json.loads(source.split("export const SAMPLE = ", 1)[1].rstrip().rstrip(";"))
+    assert json.loads(web.ask(sample["answer"]["question"])) == sample
+
+
+def test_the_home_page_counts_and_links_match_the_equation_database() -> None:
+    page = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    equations = load_all().equations
+    assert set(re.findall(r"(\d+) equations", page)) == {str(len(equations))}
+    shelves = re.findall(r"<dt><span>[^<]+</span><span>(\d+)</span></dt><dd>(.*?)</dd>", page)
+    by_domain = Counter(eq.domain for eq in equations.values())
+    assert len(shelves) == len(by_domain)
+    for count, links in shelves:
+        domains = {equations[i].domain for i in re.findall(r'href="/docs/(\w+)/"', links)}
+        assert len(domains) == 1, domains
+        assert by_domain[domains.pop()] == int(count)

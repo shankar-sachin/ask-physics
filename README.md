@@ -213,7 +213,7 @@ of making something up.
 | Noether: single-equation solve with units (SymPy + Pint) | Works |
 | Dimensional consistency and order-of-magnitude sanity checks | Works |
 | Keyword retrieval over the equation database | Works |
-| Seed data with full validation: 110 equations, 20 worked examples (each re-solved by a test), 11 constants, 8 Fermi assumptions | Works |
+| Seed data with full validation: 1072 equations, 20 worked examples (each re-solved by a test), 16 constants, 8 Fermi assumptions | Works |
 | CLI for users: `ask`, `version` | Works |
 | Maintainer CLI, `askphysics-dev`: `validate-data`, `model build-data / train-tokenizer / train / info` | Works |
 | Confidence scoring (crude, documented formula) | Works |

@@ -35,7 +35,7 @@ look-alike equations, or a result outside the usual range. The caveats say which
 
 Not yet. The website runs the real package in your browser, with the same retrieval,
 math, and checks, but PyTorch can't run there, so it uses the built-in fake model, which
-only plans "dropped from a height" questions. Anything else comes back PARTIAL, saying
+only plans "dropped from a height" questions. Anything else gets "No answer yet" (PARTIAL in the CLI), saying
 which stage it couldn't do. Running the models in the browser is planned once trained
 weights ship. For everything else, use the CLI.
 

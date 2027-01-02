@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install Ask Physics</title>
   <meta name="description" content="Every way to install the Ask Physics command line: a one-line script for macOS, Linux and Windows, Homebrew, WinGet, pip, or a Windows installer.">
-  <meta name="theme-color" content="#07080f">
+  <meta name="theme-color" content="#edf2dd">
   <meta property="og:title" content="Install Ask Physics">
   <meta property="og:description" content="Every way to install the Ask Physics command line: a one-line script for macOS, Linux and Windows, Homebrew, WinGet, pip, or a Windows installer.">
-  <meta property="og:image" content="https://askphysics.vercel.app/images/banner.png">
+  <meta property="og:image" content="https://askphysics.vercel.app/images/social.png">
   <link rel="canonical" href="https://askphysics.vercel.app/installers">
   <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/installers.css">
 </head>
@@ -21,24 +21,23 @@
   <header class="nav">
     <a class="brand" href="/" aria-label="Ask Physics home">
       <img src="/images/logo.svg" alt="" width="34" height="34">
-      <span>Ask <b>Physics</b></span>
+      <span>Ask Physics</span>
     </a>
-    <nav>
-      <a href="/#ask">Try it</a>
+    <nav aria-label="Site">
       <a href="/#how">How it works</a>
-      <a href="/#models">Models</a>
+      <a href="/docs/Equations/">Equations</a>
       <a href="/docs/">Docs</a>
-      <a href="/installers" class="install-btn" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="label">Install</span></a>
-      <a href="https://github.com/shankar-sachin/ask-physics" class="gh" aria-label="Ask Physics on GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+      <a href="/installers" aria-current="page">Install</a>
+      <a href="https://github.com/shankar-sachin/ask-physics">GitHub</a>
     </nav>
   </header>
 
   <main class="install-page">
     <div class="page-head">
-      <h1>Install <span class="grad">Ask Physics</span></h1>
+      <h1>Install Ask Physics</h1>
       <p class="lede">
         Pick whichever fits your machine. Every option puts the <code>askphysics</code> command in its
-        own environment, away from your system Python, and needs no account or API key.
+        own environment, away from your system Python. No account, no API key.
       </p>
     </div>
 
@@ -83,10 +82,10 @@
       <h2 id="windows-installer">Windows installer</h2>
       <div class="opts">
         <article class="opt">
-          <div class="opt-head"><h3>AskPhysicsSetup.exe</h3><span class="tag os">Windows</span></div>
-          <p>A normal setup program, if you would rather click than type. It is the latest release's installer.</p>
+          <div class="opt-head"><h3>AskPhysicsSetup.exe</h3><span class="tag soon">from v0.4.0</span></div>
+          <p>A normal setup program, if you would rather click than type. The first release to include it is v0.4.0, so until that is out this link leads nowhere; use the one-liner above.</p>
           <div class="dl-row">
-            <a class="btn primary" href="https://github.com/shankar-sachin/ask-physics/releases/latest/download/AskPhysicsSetup.exe"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+            <a class="btn primary" href="https://github.com/shankar-sachin/ask-physics/releases/latest/download/AskPhysicsSetup.exe">Download for Windows</a>
           </div>
         </article>
       </div>
@@ -98,8 +97,8 @@
       <div class="opts">
         <article class="opt">
           <div class="dl-row">
-            <a class="btn small" href="/install.sh" download="install.sh"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>install.sh</a>
-            <a class="btn small" href="/install.ps1" download="install.ps1"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>install.ps1</a>
+            <a class="btn small" href="/install.sh" download="install.sh">install.sh</a>
+            <a class="btn small" href="/install.ps1" download="install.ps1">install.ps1</a>
           </div>
           <p class="note">Both are copied unchanged from <a href="https://github.com/shankar-sachin/ask-physics/blob/main/install.sh">the repository</a>.</p>
         </article>
@@ -108,9 +107,7 @@
 
     <section aria-labelledby="models">
       <h2 id="models">Then ask</h2>
-      <div class="callout">
-        <p>The Fermi models download automatically, either at install or on your first question, so there is nothing else to run.</p>
-      </div>
+      <p class="sub">Once v0.4 publishes the Fermi models' weights, they download by themselves at install or on your first question. Until then it answers with a built-in stand-in that only knows dropped objects, unless you <a href="/docs/Training-the-Models/">train the models yourself</a>.</p>
       <div class="cmd wrap-mobile"><code>askphysics ask "How fast does a ball dropped from 20 m hit the ground?"</code><button type="button" class="copy">Copy</button></div>
     </section>
 
@@ -122,9 +119,8 @@
 
   <footer>
     <p>
-      <a href="https://github.com/shankar-sachin/ask-physics">GitHub</a> · MIT license ·
-      <a href="https://github.com/shankar-sachin/ask-physics/blob/main/THIRD_PARTY_LICENSES.md">Third-party licenses</a> ·
-      <a href="/docs/">Docs</a> · <a href="/installers">Install</a> · <a href="/more-installers">More installers</a>
+      <a href="https://github.com/shankar-sachin/ask-physics">Source on GitHub</a>, MIT license.
+      <a href="https://github.com/shankar-sachin/ask-physics/blob/main/THIRD_PARTY_LICENSES.md">Third-party licenses</a>.
     </p>
   </footer>
 

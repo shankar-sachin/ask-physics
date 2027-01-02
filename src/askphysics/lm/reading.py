@@ -21,6 +21,7 @@ from __future__ import annotations
 import math
 import re
 from collections.abc import Iterable, Sequence
+from functools import lru_cache
 
 from askphysics.errors import AskPhysicsError
 from askphysics.lm.formats import (
@@ -337,8 +338,13 @@ def mentions(text: str, phrases: Iterable[str]) -> bool:
     return any(re.search(rf"(?<![a-z]){re.escape(p.lower())}(?![a-z])", lowered) for p in phrases)
 
 
+@lru_cache(maxsize=1024)
+def _dimensions(unit: str) -> str:
+    return str(quantity(1, unit).dimensionality)
+
+
 def _signature(eq: Equation) -> frozenset[tuple[str, str]]:
-    return frozenset((v.symbol, str(quantity(1, v.unit).dimensionality)) for v in eq.variables)
+    return frozenset((v.symbol, _dimensions(v.unit)) for v in eq.variables)
 
 
 def twins(eq: Equation, equations: Iterable[Equation]) -> list[Equation]:
@@ -442,7 +448,7 @@ def transition_locks(text: str, variables: Sequence[Variable]) -> dict[str, tupl
 
 # What the question says that makes a starting value 0 an assumption the reader can see.
 _REST_CUE = re.compile(
-    r"\b(?:(?:from|at) rest|dropped|drops|released?|lets? go|stationary|motionless|"
+    r"\b(?:(?:from|at) rest|dropped|drops|tumbles? off|released?|lets? go|stationary|motionless|"
     r"(?:sitting|standing|sits|stands) still|parked|(?:from )?a standstill|standing start|"
     r"starts? (?:a |the )?race|falls?|falling|fell|free[- ]fall)\b",
     re.IGNORECASE,

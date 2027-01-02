@@ -6,6 +6,28 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Noether knows 1072 equations, up from 111, across the same 11 domains: projectiles, statics and
+  materials, orbits, pipes and wings, heat transfer and heat engines, sound and light, circuits,
+  relativity, quantum and nuclear physics, and astronomy. Each has units, assumptions, and a
+  source. There are five more constants: vacuum permittivity, and the Avogadro, Faraday, Wien, and
+  Rydberg constants. The data factory writes practice questions only for the equations whose
+  variable names have synonyms (163 of them so far).
+- Retrieval orders equal matches by how much of the equation's name the question covers, then by
+  how trusted the entry is, and reads a plain "100 m" as a distance. It still finds every equation
+  needed for 49 of the 49 real OpenStax questions.
+- Starting up no longer re-checks the units of every packaged equation; `askphysics-dev
+  validate-data` and the tests do.
+- The website is redesigned: every page (home, docs, install pages, 404) now looks like an
+  engineering pad, always in light colours whatever the system setting. The question box is the first thing on the
+  home page, with a real answer already worked out below it and the ball falling beside it, to scale
+  and in real time, from whatever height was asked. The home page also shows what a refusal looks
+  like, one question traced through the six stages, equations from every domain, and the Fermi models
+  drawn to scale by parameter count. The demo video no longer autoplays, and Python loads only when
+  someone goes to ask. The copy now says what isn't out yet: the model weights and the Windows installer
+  come with v0.4.
+
 ### Added
 
 - Two install pages on the website: `/installers` (every way to install, each with a copy button:
@@ -229,6 +251,13 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Noether drops a root that only solves the squared form of an equation, tries the other roots when
+  one can't be evaluated, and says "no closed-form solution" where SymPy used to raise an error of
+  its own.
+- A question whose values only all fit an equation with an unstated efficiency or coefficient is
+  now read as a two-step question when one fits.
+- The CLI and website can now display `inf`, `-inf` and `nan` without crashing. The website
+  uses `null` for these values in the raw answer, just like the CLI's JSON output (#117).
 - A refusal no longer suggests a question the classifier would refuse too, or the question
   itself. The suggestion is checked with one extra classify call on the refusal path, and
   dropped when it fails (issue #92: two questions each redirected to the other).
