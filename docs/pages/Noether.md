@@ -12,7 +12,8 @@ units, and it does every piece of math in Ask Physics.
   calculation fails instead of returning a wrong number.
 - **Picks the right root.** When the algebra gives several answers (a square root has two
   signs), it keeps the real ones and prefers the smallest non-negative one. The others are
-  listed as caveats ("discarded root -19.8 m/s").
+  listed as caveats ("discarded root -19.8 m/s"). Roots that only solve the squared form of
+  an equation, and not the equation itself, are dropped.
 - **Chains equations.** When a question needs two steps (the acceleration first, then the
   distance), Noether solves the equations in order, feeding each value into the next, and
   the answer lists every value found along the way. A symbol shared between equations must
@@ -29,5 +30,6 @@ parsed as math, so nothing typed into a question can run as code.
 
 ## What it can't do yet
 
-- Vectors, and equations with no closed-form solution.
+- Vectors, and unknowns with no closed-form solution (the angle in a projectile's path
+  equation, for example). It says so instead of guessing.
 - Fermi range propagation, for estimates with low and high bounds (v0.7).

@@ -905,7 +905,18 @@ def equation_options(equations: Sequence[Equation], question: str) -> list[str]:
     # for: "the area is 1200 cm^2 and the temperature 610 K, what power?" rules out the
     # law with an emissivity, which would otherwise borrow the 1200.
     asked_here = asked_variables(question, [v for eq in roomy for v in eq.variables])
-    roomy = [eq for eq in roomy if not _unfilled_unitless(eq, question, asked_here)] or roomy
+    filled = [eq for eq in roomy if not _unfilled_unitless(eq, question, asked_here)]
+    if not filled and asked_any:
+        # Only equations that need an unstated efficiency or coefficient have room for every
+        # value, so look for a two-step answer: "the height, volume, and density are given:
+        # what is the potential energy?" starts from U = mgh, not from a pumping station's.
+        filled = [
+            eq
+            for eq in equations
+            if any(v in asked_any for v in eq.variables)
+            and not _unfilled_unitless(eq, question, asked_any)
+        ]
+    roomy = filled or roomy
     # Prefer equations with the variable the ask names: "what is its mass?" rules out
     # W = Fd. Names compete across equations, so "time to reach the top" beats "time".
     asked = asked_variables(question, [v for eq in roomy for v in eq.variables])

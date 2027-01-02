@@ -18,9 +18,8 @@ from askphysics.lm.tokenizer import CLASSIFY, END, EXPLAIN, PLAN
 from askphysics.models import Classification, Constant, Equation, FermiAssumption, Plan
 from askphysics.solver.units import (
     Quantity,
-    check_dimensions,
     is_valid_unit,
-    quantity,
+    same_dimensions,
     unit_string,
 )
 
@@ -239,7 +238,7 @@ def relevant_constants(
     an acceleration), the gas constant only shows up next to the ideal gas law.
     """
     units = {v.unit for eq in equations for v in eq.variables}
-    return [c for c in constants if any(check_dimensions(quantity(1.0, c.unit), u) for u in units)]
+    return [c for c in constants if any(same_dimensions(c.unit, u) for u in units)]
 
 
 def plan_prompt(

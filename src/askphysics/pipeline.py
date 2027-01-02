@@ -706,7 +706,7 @@ class Pipeline:
         Raises:
             ConfigError: ``fermi`` was asked for and no usable model is installed.
         """
-        store = data or load_all()
+        store = data or load_all(validate=False)
         retriever = KeywordRetriever(store.equations.values(), store.examples.values())
         provider = settings.llm_provider
         if provider == "auto":

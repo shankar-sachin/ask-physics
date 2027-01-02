@@ -9,5 +9,10 @@
   {"name": "standard_atmosphere", "symbol": "atm", "value": 101325.0, "unit": "Pa", "uncertainty": 0.0, "source": "Defined value (10th CGPM, 1954)"},
   {"name": "coulomb_constant", "symbol": "k_e", "value": 8987551786.2, "unit": "N*m^2/C^2", "uncertainty": 1.4, "source": "1/(4 pi epsilon_0) from the CODATA 2022 vacuum electric permittivity (NIST)"},
   {"name": "magnetic_constant", "symbol": "mu_0", "value": 1.25663706127e-06, "unit": "N/A^2", "uncertainty": 2e-16, "source": "Vacuum magnetic permeability, CODATA 2022 recommended values (NIST)"},
-  {"name": "stefan_boltzmann_constant", "symbol": "sigma", "value": 5.670374419e-08, "unit": "W/(m^2*K^4)", "uncertainty": 0.0, "source": "Exact (derived from the exact SI defining constants); CODATA 2022 (NIST)"}
+  {"name": "stefan_boltzmann_constant", "symbol": "sigma", "value": 5.670374419e-08, "unit": "W/(m^2*K^4)", "uncertainty": 0.0, "source": "Exact (derived from the exact SI defining constants); CODATA 2022 (NIST)"},
+  {"name": "vacuum_permittivity", "symbol": "eps0", "value": 8.8541878188e-12, "unit": "F/m", "uncertainty": 1.4e-21, "source": "Vacuum electric permittivity, CODATA 2022 recommended values (NIST)"},
+  {"name": "avogadro_constant", "symbol": "NA", "value": 6.02214076e+23, "unit": "1/mol", "uncertainty": 0.0, "source": "Exact by SI definition (2019); CODATA 2022 (NIST)"},
+  {"name": "faraday_constant", "symbol": "Fa", "value": 96485.33212, "unit": "C/mol", "uncertainty": 0.0, "source": "Exact (N_A * e, truncated to 10 significant figures); CODATA 2022 (NIST)"},
+  {"name": "wien_displacement_constant", "symbol": "bw", "value": 0.002897771955, "unit": "m*K", "uncertainty": 0.0, "source": "Exact (truncated to 10 significant figures); CODATA 2022 (NIST)"},
+  {"name": "rydberg_constant", "symbol": "Ry", "value": 10973731.568157, "unit": "1/m", "uncertainty": 1.2e-05, "source": "CODATA 2022 recommended values (NIST)"}
 ]

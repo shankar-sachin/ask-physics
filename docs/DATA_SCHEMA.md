@@ -47,7 +47,8 @@ Validation runs in two layers:
 | `tags` | list[str] | yes | Retrieval keywords; at least one |
 | `source` | str | yes | Where a reviewer can verify it |
 | `license` | str | yes | SPDX id or `public-domain` |
-| `confidence_in_entry` | float | yes | 0 to 1; reviewer's confidence the entry is correct and complete |
+| `confidence_in_entry` | float | yes | 0 to 1; reviewer's confidence the entry is correct and complete. Retrieval lists the more trusted of two equal matches first |
+| `no_closed_form` | list[str] | no | Variables Noether won't solve this equation for, because SymPy has no closed form or never finishes looking. Default: none |
 
 ### Variable
 
@@ -96,6 +97,7 @@ Validation runs in two layers:
   sides evaluate without a `DimensionalityError` and have the same
   dimensionality.
 - `confidence_in_entry` is in [0, 1].
+- Every `no_closed_form` entry is one of the equation's variables.
 - `license` is in the allowed set.
 
 ---

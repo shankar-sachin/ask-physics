@@ -35,9 +35,9 @@ def _edit(path: Path, fn: Any) -> None:
 
 def test_every_seed_file_validates(store: DataStore) -> None:
     assert store.summary() == {
-        "equations": 111,
+        "equations": 1072,
         "examples": 20,
-        "constants": 11,
+        "constants": 16,
         "fermi_assumptions": 12,
     }
 

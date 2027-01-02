@@ -77,6 +77,9 @@ class Equation(_Model):
     source: str = Field(min_length=1)
     license: str = Field(min_length=1)
     confidence_in_entry: float = Field(ge=0.0, le=1.0)
+    # Variables Noether refuses to solve this equation for: SymPy has no closed form for them,
+    # or searches so long for one that a question would hang.
+    no_closed_form: list[str] = Field(default_factory=list)
 
     @field_validator("sympy_expr")
     @classmethod
@@ -90,6 +93,8 @@ class Equation(_Model):
         symbols = [var.symbol for var in self.variables]
         if len(symbols) != len(set(symbols)):
             raise ValueError(f"duplicate variable symbols in {self.id}")
+        if stray := set(self.no_closed_form) - set(symbols):
+            raise ValueError(f"no_closed_form names no variable of {self.id}: {sorted(stray)}")
         return self
 
     def variable(self, symbol: str) -> Variable:

@@ -174,6 +174,18 @@ class DataFactory:
         self.blocklist = list(blocklist)
         self.constants = list(store.constants.values())
         self.by_symbol = {c.symbol: c for c in self.constants}
+        # Practice questions come only from equations whose variables have written synonyms and
+        # that have a value to state and one to ask for. Every equation can be a candidate.
+        self.practice = [
+            eq
+            for eq in store.equations.values()
+            if all(
+                v.name in tpl.VAR_SYNONYMS or self._table_constant(v) is not None
+                for v in eq.variables
+            )
+            and sum(self._table_constant(v) is None for v in eq.variables) > 1
+            and self._targets(eq)
+        ]
         self.retriever = KeywordRetriever(store.equations.values(), store.examples.values())
         self.dropped = 0
         self._answers: dict[str, StandardProblem | None] = {}
@@ -188,6 +200,14 @@ class DataFactory:
             if check_dimensions(quantity(1.0, c.unit), unit):
                 return c
         return None
+
+    def _targets(self, eq: Equation) -> list[Variable]:
+        """The variables a question may ask for: not a constant, and solvable."""
+        return [
+            v
+            for v in eq.variables
+            if self._constant_for(v.name, v.unit) is None and v.symbol not in eq.no_closed_form
+        ]
 
     def _table_constant(self, var: Variable) -> Constant | None:
         """The table constant a variable stands for: by name ("constant" in it), or by symbol
@@ -288,9 +308,8 @@ class DataFactory:
         for about equally often ("find v0" as often as "find v"). A worded scenario for
         that equation and target is used when one exists, otherwise a generic question.
         """
-        eq = self.rng.choice(list(self.store.equations.values()))
-        targets = [v for v in eq.variables if self._constant_for(v.name, v.unit) is None]
-        target = self.rng.choice(targets)
+        eq = self.rng.choice(self.practice)
+        target = self.rng.choice(self._targets(eq))
         # Some targets fail often (a random v0 = v - a*t is frequently negative), so retry
         # the same equation and target rather than letting easy targets crowd them out.
         for _ in range(RETRIES_PER_TARGET):
