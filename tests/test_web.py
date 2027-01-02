@@ -1,6 +1,7 @@
 import json
 
-from askphysics.web import ask, info
+from askphysics.models import Answer, Confidence, KnownValue
+from askphysics.web import answer_payload, ask, info
 
 
 def test_answered_question_is_display_ready() -> None:
@@ -16,6 +17,25 @@ def test_answered_question_is_display_ready() -> None:
     assert {"symbol": "v₀", "value": "0", "unit": "m/s", "origin": "assumption"} in display[
         "inputs"
     ]
+
+
+def test_non_finite_values_are_displayed_in_a_valid_json_payload() -> None:
+    answer = Answer(
+        question="How fast?",
+        status="answered",
+        category="standard",
+        final_value=float("inf"),
+        unit="m/s",
+        inputs=[KnownValue(symbol="v0", value=float("nan"), unit="m/s", origin="given")],
+        confidence=Confidence(label="low", score=0),
+        explanation="",
+    )
+    payload = answer_payload(answer, {})
+    json.dumps(payload, allow_nan=False)
+    assert payload["answer"]["final_value"] is None
+    assert payload["answer"]["inputs"][0]["value"] is None
+    assert payload["display"]["result"] == {"value": "inf", "unit": "m/s"}
+    assert payload["display"]["inputs"][0]["value"] == "nan"
 
 
 def test_refusal_splits_reason_from_redirect() -> None:
