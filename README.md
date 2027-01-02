@@ -269,22 +269,7 @@ or star the repository so more people find it.
 
 Being straight about what this is right now:
 
-- **It answers almost nothing yet.** With the fake LLM, only "dropped from a
-  height" questions get a number. That is the point of a skeleton.
-- **The equation database is tiny.** Twelve equations cover a slice of intro
-  mechanics, E&M, and thermodynamics. Anything else hits a retrieval miss.
-- **Keyword retrieval is brittle.** Phrasing that shares no words with an
-  equation's tags won't find it. Vector search arrives in v0.6.
-- **Short chains only.** Two-step problems work when the models recognize
-  them; longer chains are rarer in the training data.
-- **The Fermi models will be small.** Trained from scratch at 3M to 120M
-  parameters, they'll understand phrasings close to their training data and
-  stumble on weird ones. When they stumble, the answer degrades. It never
-  makes shit up.
-- **Scalars only.** No vectors and no numerical-only solutions yet
-  (see [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md)).
-- **The confidence weights are invented.** They get fit to eval data in v0.8.
-- **Not for research-level physics**, now or at v1.0.
+- This is very early-stage. The models have mostly been trained at this point, but they're not tuned at all. They answer only the selected texts, and in that, they score almost perfect, but outside of that, it's a bit shaky. I'm working to train better in PyTorch but it takes time.
 
 ## License
 
