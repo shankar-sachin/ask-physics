@@ -25,6 +25,9 @@ def test_pretty_unit(unit: str, pretty: str) -> None:
         (437400.0, "437400"),
         (6.6743e-11, "6.674 × 10⁻¹¹"),
         (2.4e8, "2.4 × 10⁸"),
+        (float("inf"), "inf"),
+        (float("-inf"), "-inf"),
+        (float("nan"), "nan"),
     ],
 )
 def test_pretty_number(value: float, pretty: str) -> None:
